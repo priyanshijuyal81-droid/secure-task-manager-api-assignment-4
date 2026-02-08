@@ -4,20 +4,22 @@ const taskSchema = new mongoose.Schema({
   title: {
     type: String,
     required: true,
-    minlength: 3
+    minlength: 3,
   },
-  description: {
-    type: String,
-    default: ""
-  },
+  description: String,
   completed: {
     type: Boolean,
-    default: false
+    default: false,
+  },
+  owner: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
   },
   createdAt: {
     type: Date,
-    default: Date.now
-  }
+    default: Date.now,
+  },
 });
 
 module.exports = mongoose.model("Task", taskSchema);
